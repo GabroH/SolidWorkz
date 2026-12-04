@@ -1,0 +1,5 @@
+Part Number,Description,Subsystem,Qty,Material,Finish,Source,Vendor,Unit Price,Currency,Lead Time,Status,CAD File,Notes
+SWZ-000,Main robot assembly,Assembly,1,,,Team,,,RON,,In design,cad/Asamblare.SLDASM,Top-level assembly; update after each design review
+SWZ-001,Componenta 1,Structure,1,TBD,TBD,Team,,,RON,,In design,cad/Componenta 1.SLDPRT,Placeholder name; rename only with references updated
+SWZ-100,Servo Motor MG996R,Actuation,TBD,,,,,,RON,,To order,cad/Servo Motor MG996R.STEP,Vendor STEP is the traceable source
+SWZ-101,Servo Motor Micro 9g,Actuation,TBD,,,,,,RON,,To order,cad/Servo Motor Micro 9g.STEP,Vendor STEP is the traceable source

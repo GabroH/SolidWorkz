@@ -1,0 +1,72 @@
+name: Design change
+description: Propose a change to a part, assembly, drawing or BOM item.
+title: "[Design] "
+labels: ["design"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is for geometry and assembly changes. Before modelling,
+        claim the affected files with a **File lock request** issue so two
+        people do not save the same binary file.
+  - type: input
+    id: files
+    attributes:
+      label: Files affected
+      description: Exact repository paths, one per line or comma-separated.
+      placeholder: cad/Asamblare.SLDASM, cad/Componenta 1.SLDPRT
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the current behaviour and why it is not good enough.
+      placeholder: The servo horn contacts the frame at full travel...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What will be changed, added or removed?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How will we know it is done?
+      description: Testable criteria, not "looks good".
+      placeholder: Assembly opens without missing references; horn clears frame by at least 2 mm at both extremes.
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - p2 - Normal
+        - p1 - Do this first
+        - p3 - Nice to have
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Target date
+      description: The date this needs to be ready for review, not the date you start.
+      placeholder: "2026-12-20"
+  - type: textarea
+    id: context
+    attributes:
+      label: References
+      description: Links to photos, screenshots, previous PRs, rules or sponsor requirements.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you start
+      options:
+        - label: I have claimed these files with a File lock request.
+          required: true
+        - label: I understand these are binary files and cannot be merged automatically.
+          required: true

@@ -1,0 +1,67 @@
+name: Bug report
+description: Report a broken reference, bad mate, failed print, CI failure or wrong BOM.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A reproducible bug report saves a screen-share. Fill in the file,
+        the commit and the exact error if you can.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: The observed behaviour and the exact error text.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start from a clean clone if possible.
+      placeholder: |
+        1. git pull
+        2. Open cad/Asamblare.SLDASM
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: files
+    attributes:
+      label: Files involved
+      placeholder: cad/Asamblare.SLDASM
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: Output of `git rev-parse --short HEAD`.
+      placeholder: a1b2c3d
+  - type: input
+    id: version
+    attributes:
+      label: SolidWorks version
+      description: Help > About SOLIDWORKS, including service pack.
+      placeholder: SolidWorks Student Edition 2026 SP2.0
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or logs
+      description: Drag images here. For CI, paste the failing step.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I ran `scripts/Test-Repo.ps1` and it passed (or I pasted the failure above).
+          required: true
+        - label: I searched existing issues for the same problem.
+          required: true

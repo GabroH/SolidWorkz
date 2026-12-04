@@ -1,0 +1,41 @@
+name: Task
+description: Non-CAD work such as purchasing, machining, documentation or build steps.
+title: "[Task] "
+labels: ["task"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What needs to be done?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Purchasing
+        - Machining / 3D printing
+        - Assembly / build
+        - Documentation
+        - Software / tooling
+        - Competition logistics
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: Deadline
+      placeholder: "2026-12-20"
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+      description: What exactly must be true to close this task?
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: Vendor page, drawing, BOM row, previous issue.

@@ -1,0 +1,80 @@
+# ---------------------------------------------------------------------------
+# SolidWorks + CAD binary handling
+#
+# Every CAD binary is stored in Git LFS, never as a normal Git object.
+# SolidWorks writes extensions in UPPERCASE by default, so both cases are
+# listed. Add new binary formats here before committing them for the first
+# time, otherwise they land in normal Git history and are painful to remove.
+# ---------------------------------------------------------------------------
+
+# Default: let Git normalize text, never touch binaries.
+* text=auto
+
+# --- SolidWorks documents -------------------------------------------------
+*.sldprt  filter=lfs diff=lfs merge=lfs -text
+*.SLDPRT  filter=lfs diff=lfs merge=lfs -text
+*.sldasm  filter=lfs diff=lfs merge=lfs -text
+*.SLDASM  filter=lfs diff=lfs merge=lfs -text
+*.slddrw  filter=lfs diff=lfs merge=lfs -text
+*.SLDDRW  filter=lfs diff=lfs merge=lfs -text
+*.sldlfp  filter=lfs diff=lfs merge=lfs -text
+*.SLDLFP  filter=lfs diff=lfs merge=lfs -text
+*.sldblk  filter=lfs diff=lfs merge=lfs -text
+*.SLDBLK  filter=lfs diff=lfs merge=lfs -text
+
+# --- SolidWorks templates and tables -------------------------------------
+*.prtdot   filter=lfs diff=lfs merge=lfs -text
+*.PRTDOT   filter=lfs diff=lfs merge=lfs -text
+*.asmdot   filter=lfs diff=lfs merge=lfs -text
+*.ASMDOT   filter=lfs diff=lfs merge=lfs -text
+*.drwdot   filter=lfs diff=lfs merge=lfs -text
+*.DRWDOT   filter=lfs diff=lfs merge=lfs -text
+*.slddrt   filter=lfs diff=lfs merge=lfs -text
+*.SLDDRT   filter=lfs diff=lfs merge=lfs -text
+*.sldbomtbt filter=lfs diff=lfs merge=lfs -text
+*.SLDBOMTBT filter=lfs diff=lfs merge=lfs -text
+*.sldholtbt filter=lfs diff=lfs merge=lfs -text
+*.SLDHOLTBT filter=lfs diff=lfs merge=lfs -text
+*.sldwldtbt filter=lfs diff=lfs merge=lfs -text
+*.SLDWLDTBT filter=lfs diff=lfs merge=lfs -text
+
+# --- Neutral CAD / exchange formats --------------------------------------
+*.step   filter=lfs diff=lfs merge=lfs -text
+*.STEP   filter=lfs diff=lfs merge=lfs -text
+*.stp    filter=lfs diff=lfs merge=lfs -text
+*.STP    filter=lfs diff=lfs merge=lfs -text
+*.iges   filter=lfs diff=lfs merge=lfs -text
+*.IGES   filter=lfs diff=lfs merge=lfs -text
+*.igs    filter=lfs diff=lfs merge=lfs -text
+*.IGS    filter=lfs diff=lfs merge=lfs -text
+*.x_t    filter=lfs diff=lfs merge=lfs -text
+*.X_T    filter=lfs diff=lfs merge=lfs -text
+*.x_b    filter=lfs diff=lfs merge=lfs -text
+*.X_B    filter=lfs diff=lfs merge=lfs -text
+*.jt     filter=lfs diff=lfs merge=lfs -text
+*.JT     filter=lfs diff=lfs merge=lfs -text
+*.3dxml  filter=lfs diff=lfs merge=lfs -text
+*.3DXML  filter=lfs diff=lfs merge=lfs -text
+*.stl    filter=lfs diff=lfs merge=lfs -text
+*.STL    filter=lfs diff=lfs merge=lfs -text
+*.3mf    filter=lfs diff=lfs merge=lfs -text
+*.3MF    filter=lfs diff=lfs merge=lfs -text
+*.obj    filter=lfs diff=lfs merge=lfs -text
+*.OBJ    filter=lfs diff=lfs merge=lfs -text
+
+# --- Drawings / 2D exchange ----------------------------------------------
+*.dwg    filter=lfs diff=lfs merge=lfs -text
+*.DWG    filter=lfs diff=lfs merge=lfs -text
+*.dxf    filter=lfs diff=lfs merge=lfs -text
+*.DXF    filter=lfs diff=lfs merge=lfs -text
+
+# --- Human-readable project files ----------------------------------------
+*.md       text eol=lf
+*.yml      text eol=lf
+*.yaml     text eol=lf
+*.json     text eol=lf
+*.csv      text eol=lf
+*.gitignore text eol=lf
+*.gitattributes text eol=lf
+*.ps1      text eol=crlf
+*.sh       text eol=lf

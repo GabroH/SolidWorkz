@@ -1,0 +1,55 @@
+name: File lock request
+description: Claim CAD files before editing so two people never save the same binary.
+title: "[LOCK] "
+labels: ["lock"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Claim the **whole dependency chain** you will touch: a part, every
+        assembly that references it, and the drawing. One lock per active
+        change. Close this issue when the pull request is merged or the work
+        is abandoned.
+
+        If the files are already locked by an open issue, do not edit them.
+  - type: input
+    id: files
+    attributes:
+      label: Files you will edit
+      description: Exact paths, comma-separated.
+      placeholder: cad/Componenta 1.SLDPRT, cad/Asamblare.SLDASM
+    validations:
+      required: true
+  - type: input
+    id: branch
+    attributes:
+      label: Branch name
+      placeholder: design/gabro-arm-mount-v2
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What are you changing?
+      description: One or two sentences so the team knows what to expect in review.
+    validations:
+      required: true
+  - type: input
+    id: until
+    attributes:
+      label: Expected release date
+      description: When will you push and release the lock?
+      placeholder: "2026-12-06"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: No open lock issue already claims these files.
+          required: true
+        - label: I will pull `main` before opening SolidWorks.
+          required: true
+        - label: I will close this issue after the pull request merges.
+          required: true

@@ -1,0 +1,67 @@
+name: CAD checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lfs:
+    name: CAD files are in Git LFS
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out without downloading LFS content
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: false
+
+      - name: Verify every CAD binary is a Git LFS pointer
+        shell: bash
+        run: |
+          set -euo pipefail
+          fail=0
+          cad_count=0
+          limit=$((5 * 1024 * 1024))
+
+          while IFS= read -r -d '' file; do
+            lower="${file,,}"
+            case "$lower" in
+              *.sldprt|*.sldasm|*.slddrw|*.sldlfp|*.sldblk|*.prtdot|*.asmdot|*.drwdot|*.slddrt|*.sldbomtbt|*.sldholtbt|*.sldwldtbt|*.step|*.stp|*.iges|*.igs|*.x_t|*.x_b|*.jt|*.3dxml|*.stl|*.3mf|*.obj|*.dwg|*.dxf)
+                ;;
+              *)
+                attr="$(git check-attr filter -- "$file")"
+                size="$(git cat-file -s ":$file" 2>/dev/null || echo 0)"
+                if [[ "$attr" != *"filter: lfs"* ]] && (( size > limit )); then
+                  echo "::error file=$file::File is larger than 5 MB and is not stored in Git LFS."
+                  fail=1
+                fi
+                continue
+                ;;
+            esac
+
+            cad_count=$((cad_count + 1))
+            attr="$(git check-attr filter -- "$file")"
+            if [[ "$attr" != *"filter: lfs"* ]]; then
+              echo "::error file=$file::Not matched by .gitattributes; add a filter=lfs pattern."
+              fail=1
+              continue
+            fi
+
+            header="$(git cat-file blob ":$file" 2>/dev/null | head -c 60 || true)"
+            if [[ "$header" != "version https://git-lfs.github.com/spec/v1"* ]]; then
+              echo "::error file=$file::Stored as a normal Git object, not Git LFS. Rewrite this file into LFS before merging."
+              fail=1
+            fi
+          done < <(git ls-files -z)
+
+          echo "Checked $cad_count CAD file(s)."
+          if [[ "$fail" -ne 0 ]]; then
+            echo "CAD storage check failed."
+            exit 1
+          fi
+          echo "All CAD files are stored in Git LFS."

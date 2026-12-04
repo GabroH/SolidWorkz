@@ -1,0 +1,56 @@
+# ---------------------------------------------------------------------------
+# SolidWorks, Windows and editor noise. Real CAD binaries are tracked through
+# Git LFS (see .gitattributes) and must NOT be listed here.
+# ---------------------------------------------------------------------------
+
+# SolidWorks lock, temp and backup files
+~$*
+*.tmp
+*.bak
+*.swp
+*.swo
+*.dwl
+*.dwl2
+*.log
+*.err
+*.out
+*.stf
+
+# SolidWorks per-document backups
+*.sldprt.bak
+*.sldasm.bak
+*.slddrw.bak
+
+# eDrawings files (view-only copies)
+*.edrw
+*.eprt
+*.easm
+
+# Office lock files (BOM / docs kept in the repo)
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# Windows / macOS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.code-workspace
+
+# Python (scripts / helper tooling)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local-only configuration and secrets
+.env
+.env.*
+.lfsconfig
+
+# Git LFS temporary files
+.lfs/
